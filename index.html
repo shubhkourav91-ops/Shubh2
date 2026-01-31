@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sneha Makeovers | Luxury Beauty in Gadarwara</title>
+    <meta name="description" content="Luxury beauty services in Gadarwara, Madhya Pradesh. Expert bridal, party, and editorial makeup. Book your slot today!">
+    <meta name="keywords" content="beauty salon, makeup artist, bridal makeup, Gadarwara, Madhya Pradesh">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fffcfd 0%, #f8e8e8 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(214, 51, 132, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 0;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        nav.scrolled {
+            padding: 12px 0;
+            background: linear-gradient(90deg, #b01e62, #d63384);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+        nav ul li {
+            margin: 0 20px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        nav ul li a:hover {
+            color: #ffd700;
+            transform: scale(1.1);
+        }
+        /* Hero */
+        .hero {
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=60') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: white;
+            text-align: center;
+            animation: slideIn 1.5s ease-out;
+        }
+        @keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, rgba(0,0,0,0.6), rgba(214,51,132,0.3));
+        }
+        .hero-content {
+            z-index: 1;
+            padding: 20px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+        .hero p {
+            letter-spacing: 2px;
+            margin: 15px 0 30px;
+            font-size: 1.2rem;
+        }
+        .call-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #d63384, #ff6b9d);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(214,51,132,0.4);
+        }
+        .call-btn:hover {
+            background: linear-gradient(45deg, #ff6b9d, #ffd700);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(214,51,132,0.6);
+        }
+        /* Sections */
+        section {
+            padding: 80px 10%;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #d63384;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+        }
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .service-item {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(214,51,132,0.1), transparent);
+            transition: 0.5s;
+        }
+        .service-item:hover::before {
+            left: 100%;
+        }
+        .service-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(214,51,132,0.2);
+        }
+        .service-item i {
+            font-size: 2.5rem;
+            color: #d63384;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+        .service-item:hover i {
+            color: #ffd700;
+            transform: rotate(10deg);
+        }
+        /* Price List */
+        .price-list {
+            background: linear-gradient(135deg, #f9f9f9, #e8f4f8);
+            padding: 40px;
+            border-radius: 20px;
+            margin: auto;
+            max-width: 1000px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .price-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .price-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            text-align: left;
+        }
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(214,51,132,0.15);
+        }
+        .price-card h3 {
+            color: #d63384;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        .price-card p {
+            margin: 5px 0;
+            font-weight: 500;
+        }
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(135deg, #f9f9f9, #fff);
+        }
+        .testimonial-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 600px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .testimonial-item::before {
+            content: '⭐⭐⭐⭐⭐';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            color: #ffd700;
+            font-size: 1.2rem;
+        }
+        /* Contact */
+        .contact-container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .form-group i {
+            position: absolute;
+            left: 10px;
+            top: 12px;
+            color: #d63384;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+        input:focus, textarea:focus {
+            border-color: #d63384;
+            box-shadow: 0 0 10px rgba(214,51,132,0.3);
+        }
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #d63384, #ff6b9d);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .submit-btn:hover {
+            background: linear-gradient(45deg, #ff6b9d, #ffd700);
+            transform: scale(1.02);
+        }
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a, #333);
+            color: #888;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .social-links a {
+            color: white;
+            margin: 0 15px;
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+        .social-links a:hover {
+            color: #ffd700;
+            transform: scale(1.2);
+        }
+        /* Media Queries */
+        @media (max-width: 768px) {
+            nav ul li {
+                margin: 0 10px;
+            }
+            .services-grid, .price-cards {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#price-list">Price List</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <div class="hero" id="home">
+        <div class="hero-content">
+            <h1>Sneha Makeovers</h1>
+            <p>BRIDAL • PARTY • EDITORIAL</p>
+            <a href="#contact" class="call-btn">Book Your Slot</a>
+        </div>
+    </div>
+    <section id="services">
+        <h2>Expert Services</h2>
+        <div class="services-grid">
+            <div class="service-item">
+                <i class="fas fa-crown"></i>
+                <h3>Bridal Glam</h3>
+                <p>Long-lasting HD makeup for your big day.</p>
+            </div>
+            <div class="service-item">
+                <i class="fas fa-magic"></i>
+                <h3>Party Glow</h3>
+                <p>Perfect look for every celebration.</p>
+            </div>
+            <div class="service-item">
+                <i class="fas fa-spa"></i>
+                <h3>Skin Prep</h3>
+                <p>Flawless base with skin rituals.</p>
+            </div>
+        </div>
+    </section>
+    <section id="price-list">
+        <h2>Price List</h2>
+        <div class="price-list">
+            <div class="price-cards">
+                <div class="price-card">
+                    <h3>💍 Bridal Makeup & Hair</h3>
+                    <p>Basic Bridal: ₹5,000</p>
+                    <p>Glam / Glossy: ₹8,000</p>
+                    <p>Waterproof Glam: ₹10,000</p>
+                    <p>HD + Waterproof: ₹15,000</p>
+                </div>
+                <div class="price-card">
+                    <h3>👗 Bridal Lehenga + Jewellery + Makeup</h3>
+                    <p>Packages: ₹8,000 | ₹10,000 | ₹15,000 | ₹20,000</p>
+                </div>
+                <div class="price-card">
+                    <h3>🌸 Pre-Bridal Packages</h3>
+                    <p>Package 1: ₹12,000</p>
+                    <p>Package 2: ₹15,000</p>
+                    <p>Package 3: ₹18,000</p>
+                    <p>Package 4: ₹20,000</p>
+                    <p>Premium Package (All + Nail Extensions 💅): Contact for Quote</p>
+                </div>
+                <div class="price-card">
+                    <h3>💃 Party / Normal Makeup</h3>
+                    <p>Basic + Hair: ₹800</p>
+                    <p>Basic + Hair + Accessories: ₹1,000</p>
+                    <p>Glam / Glass Look: ₹1,200 – ₹1,500</p>
+                    <p>Waterproof Glam: ₹2,000</p>
+                    <p>HD + Waterproof: ₹3,000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="testimonials" class="testimonials">
+        <h2>What Clients Say</h2>
+        <div class="testimonial-item">
+            <p>"Sneha made my wedding day unforgettable! Highly recommend."</p>
+            <cite>- Priya S.</cite>
+        </div>
+        <div class="testimonial-item">
+            <p>"Amazing party makeup that lasted all night. Professional and friendly."</p>
+            <cite>- Rohan K.</cite>
+        </div>
+    </section>
+    <section id="contact">
+        <h2>Get in Touch</h2>
+        <div class="contact-container">
+            <form action="https://formspree.io/your-email@example.com" method="POST">
+                <div class="form-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" name="name" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" name="phone" placeholder="Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-calendar"></i>
+                    <input type="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-comment"></i>
+                    <textarea name="message" rows="4" placeholder="Your Message"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Inquiry</button>
+            </form>
+        </div>
+    </section>
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="https://wa.me/910000000000"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p>Gadarwara, Madhya Pradesh | Phone: +91 00000 00000</p>
+        <p>© 2024 Sneha Makeovers</p>
+    </footer>
+    <script>
+        window.add
